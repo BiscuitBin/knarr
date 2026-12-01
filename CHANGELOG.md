@@ -8,6 +8,10 @@ Notable changes to Knarr are recorded here, by release. This file follows [Keep 
 
 - The README now covers what knarr does, how to install its Helm chart and where the user guides are. Local setup, the gate, audits, moving pins and specifications moved to the contributing guide, `CONTRIBUTING.md`.
 
+### Security
+
+- The controller and fake-worker images use an updated Ubuntu 24.04 base with the APT fix for CVE-2026-109518.
+
 ## [0.3.1] - 2026-10-30
 
 ### Changed
