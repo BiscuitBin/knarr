@@ -329,6 +329,12 @@ def test_etcd_stays_on_the_minor_kwok_and_kubernetes_pair_with() -> None:
     assert effective(etcd[0]).get("allowedVersions") == "/^3\\.6\\./"
 
 
+def test_kubectl_stays_within_one_minor_of_the_kubernetes_cluster() -> None:
+    kubectl = [d for d in LOCAL_CLUSTER if d["packageName"] == "kubernetes-client"]
+    assert len(kubectl) == 1
+    assert effective(kubectl[0]).get("allowedVersions") == "/^1\\.36\\./"
+
+
 def test_the_kwok_image_moves_only_by_hand() -> None:
     # kwokctl's tools.txt line names the release the controller image comes
     # from, and no bot can rehash that line, so no bot moves the image either.

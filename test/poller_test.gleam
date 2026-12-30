@@ -44,7 +44,8 @@ fn url(request: request.Request(String)) -> String {
 // A valid object of exactly `size` bytes: the members, then spaces, then `}`.
 fn padded(size: Int) -> String {
   let members = "{\"cost\":1,\"accepting\":true"
-  members <> string.repeat(" ", size - string.byte_size(members) - 1) <> "}"
+  let used = bit_array.byte_size(bit_array.from_string(members))
+  members <> string.repeat(" ", size - used - 1) <> "}"
 }
 
 // ------------------------------------------------------------------ Pull ---
@@ -167,7 +168,7 @@ pub fn decode_accepts_a_big_integer_cost_test() -> Nil {
 pub fn decode_accepts_a_body_of_exactly_the_cap_test() -> Nil {
   let body = padded(poller.max_body_bytes)
 
-  assert string.byte_size(body) == 4096
+  assert bit_array.byte_size(bit_array.from_string(body)) == 4096
   assert read(body) == Valid(Status(cost: 1, accepting: True))
 }
 
@@ -233,7 +234,7 @@ pub fn decode_reads_other_statuses_as_invalid_test() -> Nil {
 pub fn decode_reads_a_body_over_the_cap_as_invalid_test() -> Nil {
   let body = padded(poller.max_body_bytes + 1)
 
-  assert string.byte_size(body) == 4097
+  assert bit_array.byte_size(bit_array.from_string(body)) == 4097
   assert read(body) == Invalid
 }
 

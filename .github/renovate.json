@@ -121,6 +121,16 @@
       "allowedVersions": "/^v1\\.35\\./"
     },
     {
+      "description": "kubectl 1.36 stays within one minor of the 1.35 cluster until the cluster and vendored schemas move.",
+      "matchManagers": [
+        "pixi"
+      ],
+      "matchPackageNames": [
+        "kubernetes-client"
+      ],
+      "allowedVersions": "/^1\\.36\\./"
+    },
+    {
       "description": "etcd 3.6 until the cluster moves: kwok 0.8 runs Kubernetes 1.35 on etcd 3.6, and etcd 3.7 is not that pairing.",
       "matchPackageNames": [
         "registry.k8s.io/etcd"
