@@ -22,10 +22,10 @@ KIND_NODE = (
     "kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0"
 )
 KWOK_IMAGES = {
-    "kube-apiserver": "registry.k8s.io/kube-apiserver:v1.35.5@sha256:51f1971bebe13f376d648e8e42d6949a05d1f2cacbafae50245d0c58bc84997f",
-    "kube-controller-manager": "registry.k8s.io/kube-controller-manager:v1.35.5@sha256:4c8d90d21b29e25486d8d33be40416de0f121f63a316ca620e9cca2ac7ec5ebd",
-    "kube-scheduler": "registry.k8s.io/kube-scheduler:v1.35.5@sha256:c8e2abd96d0206ac5d863ac1f61f8bd0067e9b001ee5b1de768a68f1b9f187ff",
-    "etcd": "registry.k8s.io/etcd:3.6.10-0@sha256:f65c61039e7b7fd6e651f7ec2459b880589892cb13cf79c2f71c92aa08fc5144",
+    "kube-apiserver": "registry.k8s.io/kube-apiserver:v1.35.12@sha256:7e0d6a98b496500629592528f2a2d575863abb9c3f99a16f511c69fa7f504d74",
+    "kube-controller-manager": "registry.k8s.io/kube-controller-manager:v1.35.12@sha256:61e9795524744609e7e7b40288f5fc39fcf81f5a1ffad8bcb29af5a68303a96b",
+    "kube-scheduler": "registry.k8s.io/kube-scheduler:v1.35.12@sha256:052fa80b92f4c89a969b400fdc0c2f87f307c9310b7ee3abbcebf5a41c2e62a7",
+    "etcd": "registry.k8s.io/etcd:3.6.18-0@sha256:476376559da943bafe3b507f7066837a7d8e056bac011e81ccea36b1629055e3",
     "kwok-controller": "registry.k8s.io/kwok/kwok:v0.8.0@sha256:6d25aa8fbdfe78845423160bf125b5513f9522e2770981f0945c2a250c2b26f0",
 }
 # The fake worker fixture (ticket 29): its manifests, its workers' label, and the

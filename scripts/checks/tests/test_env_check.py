@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -141,9 +142,12 @@ def test_other_environments_and_platforms_are_ignored(project: Path) -> None:
 
 @pytest.mark.parametrize("platform", ["linux-64", "osx-arm64"])
 def test_the_committed_lock_is_readable_for_each_platform(platform: str) -> None:
+    manifest = tomllib.loads((REPOSITORY / "pixi.toml").read_text())
+    gleam = manifest["dependencies"]["gleam"].removeprefix("==")
+    erlang = manifest["feature"]["otp"]["dependencies"]["erlang"].removeprefix("==")
     locked = env_check.locked(REPOSITORY / "pixi.lock", platform)
-    assert any(name.startswith("gleam-1.19.0-") for name in locked)
-    assert any(name.startswith("erlang-29.1.2-") for name in locked)
+    assert any(name.startswith(f"gleam-{gleam}-") for name in locked)
+    assert any(name.startswith(f"erlang-{erlang}-") for name in locked)
 
 
 @pytest.mark.parametrize(

@@ -3,6 +3,7 @@
 
 import fake_worker/status
 import fake_worker/worker
+import gleam/bit_array
 import gleam/dynamic/decode
 import gleam/http
 import gleam/http/request
@@ -43,7 +44,9 @@ fn valid_reading(answer: status.Answer) -> Result(#(Int, Bool), Nil) {
     use accepting <- decode.field("accepting", decode.bool)
     decode.success(#(cost, accepting))
   }
-  case answer.response.status, string.byte_size(answer.response.body) <= 4096 {
+  let body_bytes =
+    bit_array.byte_size(bit_array.from_string(answer.response.body))
+  case answer.response.status, body_bytes <= 4096 {
     200, True ->
       case json.parse(answer.response.body, reading) {
         Ok(#(cost, accepting)) if cost >= 0 -> Ok(#(cost, accepting))
